@@ -1,0 +1,155 @@
+<html<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>School Clubs</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css"/>
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+        <style>
+            body {
+                font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', sans-serif;
+                margin: 20px;
+                background-color: #E7D8CA;
+            }
+            .container1{
+                background-color: #531C22;
+                padding: 20px;
+                border-radius: 10px;
+                max-width: 700px;
+                margin: 0 auto;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-color: black;
+            }
+            .container2{
+                background-color: #531C22;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-color: black;
+                max-width: 700px;
+            }
+            .club {
+                background-color: #FFFFFF;
+                padding: 5px;
+                border-radius: 8px;
+                margin-top: 15px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .club-info {
+                background-color: #930404;
+                color: #fff;
+                border: none;
+                border-radius: 20px;
+                padding: 8px 24px;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+            .output1{
+                min-height: 40px;
+                background: rgba(255, 0, 0, 0.2);
+                border: 2px solid #930404;
+                border-radius: 10px;
+                margin: 0 auto 16px auto;
+                padding: 12px;
+                width: 80%;
+                box-sizing: border-box;
+                font-size: 1.1rem;
+                color: #000;
+                transition: background 0.2s;
+            }
+            .navbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background-color: #531C22;
+                padding: 0 32px;
+                height: 56px;
+                border-radius: 10px;
+                margin: 0 auto 24px auto;
+                max-width: 900px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            }
+            .navbar-brand {
+                color: #fff;
+                font-size: 1.5em;
+                font-weight: bold;
+                letter-spacing: 1px;
+                text-decoration: none;
+            }
+            .navbar-links {
+                display: flex;
+                gap: 32px;
+            }
+            .navbar-links a {
+                color: #fff;
+                text-decoration: none;
+                font-size: 1.1em;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+            .navbar-links a:hover {
+                color: #FF0000;
+            }
+            h1, h2, h3, h4, h5 {
+                color: #ffffff;
+                margin-top: 8px;
+                margin-bottom: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <span class="navbar-brand">OBMC</span>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="grades.html">Grades Calculator</a>
+                <a href="clubs.html">Clubs</a>
+            </div>
+        </nav>
+
+        <center>
+        <div class="container1">
+            <h1>School Clubs</h1>
+            <h3>Explore the various clubs available at our school!</h3>
+        </div>
+
+        <br><br>
+            
+        <div class="container2">
+            <form id="ClubForm">
+                <label for="club"><h3>Select Club:</h3></label>
+                <select class="club" id="club" name="club">
+                    <option value="Selectclub">Select Club</option>
+                    <option value="Scienceclub">Science Club</option>
+                    <option value="Mathclub">Math Club</option>
+                    <option value="Socsciclub">Social Sciences Club</option>
+                    <option value="Comartsclub">Communication Arts Club</option>
+                    <option value="COCC">Cadet Officer Candidate Course</option>
+                    <option value="Gleeclub">Glee Club</option>
+                    <option value="Bandclub">Marching Band Club</option>
+                    <option value="Danceclub">Dance Club</option>
+                    <option value="BBallclub">Basketball Club</option>
+                    <option value="VBallclub">Volleyball Club</option>
+                </select>
+                <br><br>
+            </form>
+
+            <div class="container3">
+                <h3>School Club Information</h3>
+
+                <br><br>
+
+            <button class="club-info" type="button" py-click="displayClubInfo">Get Club Info</button>
+            <br><br>
+
+            <div class="output1" id="output1" style="text-align: center;"></div>
+            </div>
+        </div>  
+        </center>
+
+        <script type="py" src="clubs.py"></script>
+</html>

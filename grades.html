@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>GWA Calculator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css"/>
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+        <style>
+            body{
+                font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', sans-serif;
+                margin: 20px;
+                background-color: #E7D8CA;
+            }
+            .container1{
+                background-color: #531C22;
+                padding: 20px;
+                border-radius: 10px;
+                max-width: 700px;
+                margin: 0 auto;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-color: black;
+            }
+            .container2{
+                background-color: #531C22;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-color: black;
+                max-width: 700px;
+            }
+            h1, h3, h4{
+                color: white;
+            }
+            .wrap{
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            #output{
+                min-height: 40px;
+                background: #E7D8CA;
+                border: 2px solid black;
+                border-radius: 10px;
+                margin: 0 auto 16px auto;
+                padding: 12px;
+                width: 80%;
+                box-sizing: border-box;
+                font-size: 1.1rem;
+                color: black;
+                transition: background 0.2s;
+            }
+            button{
+                background-color: #CEA335;
+                color: #fff;
+                border: none;
+                border-radius: 20px;
+                padding: 12px 32px;
+                font-size: 1rem;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background 0.2s, transform 0.2s;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                margin: 8px 0;
+            }
+            button:hover{
+                background-color: #BA8A28;
+                transform: translateY(-2px) scale(1.04);
+            }
+            .navbar{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background-color: #531C22;
+                padding: 0 32px;
+                height: 56px;
+                border-radius: 10px;
+                margin: 0 auto 24px auto;
+                max-width: 900px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            }
+            .navbar-brand{
+                color: #fff;
+                font-size: 1.5em;
+                font-weight: bold;
+                letter-spacing: 1px;
+                text-decoration: none;
+            }
+            .navbar-links{
+                display: flex;
+                gap: 32px;
+            }
+            .navbar-links a{
+                color: #fff;
+                text-decoration: none;
+                font-size: 1.1em;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+            .navbar-links a:hover{
+                color: #FF0000;
+            }
+            input{
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                padding: 4px;
+            }
+        </style>
+    </head> 
+    <body>
+        <nav class="navbar">
+            <span class="navbar-brand">OBMC</span>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="grades.html">Grades Calculator</a>
+                <a href="clubs.html">Clubs</a>
+            </div>
+        </nav>
+
+        <center>
+            <div class="container1">
+                <h1>Student Grade Calculator</h1>
+            </div>
+        </center>
+
+        <br>
+            <center>
+                <div class="container2">
+                        <h3 style="text-align: center;"><b>Student Information</b></h3>
+                            <br>
+                            <h4>First Name: <br><input style="width: 300px; text-align: center;" type="text" id="firstname" placeholder="Please input your first name" required/></h4>
+                            <h4>Last Name: <br><input style="width: 300px; text-align: center;" type="text" id="lastname" placeholder="Please input your last name" required/></h4>
+
+                            <br>
+                            <h3 style="text-align: center;"><b>Enter Grades</b></h3>
+                            <br>
+
+                        <div class="wrap">
+                            <h4>English: <br><input style="width: 100px;" type="number" id="english" min="0" max="100" placeholder="Ex.: 90" required/></h4>
+                            <h4>Filipino: <br><input style="width: 100px;" type="number" id="filipino" min="0" max="100" placeholder="Ex.: 85" required/></h4>
+                            <h4>Mathematics: <br><input style="width: 100px;" type="number" id="mathematics" min="0" max="100" placeholder="Ex.: 95" required/></h4>
+                            <h4>Science: <br><input style="width: 100px;" type="number" id="science"  min="0" max="100" placeholder="Ex.: 88" required/></h4>
+                            <h4>ICT: <br><input style="width: 100px;" type="number" id="ict" min="0" max="100" placeholder="Ex.: 92" required/></h4>
+                            <h4>P.E.: <br><input style="width: 100px;" type="number" id="pe" min="0" max="100" placeholder="Ex.: 80" required/></h4>
+                        </div>
+
+                        <br><br>
+
+                            <div style="text-align: center;" class="container3">
+                                <button py-click="general_weighted_average" style="display: block; margin: 0 auto;" type="button">Calculate GWA</button>
+                                  <div id="output" style="text-align: center; font-weight: bold; color: black; margin-top: 20px;"></div>
+                                <br>
+                                <button py-click="clear_fields" style="display: block; margin: 0 auto;" type="button">Clear Fields</button>
+                            </div>
+                </div>
+            </center>
+    </body>
+
+     <script type="py" src="grades.py"></script>
+</html>
